@@ -131,12 +131,15 @@ ${fullExams.map(x => `  <a class="exam-item" href="full/exam-${x.round}.html">
 </div>
 ` : '';
 
+// 강의 번호 표시: label(예: '총정리')이 있으면 그것을, 없으면 'N강'
+const lecName = l => l.label || `${l.no}강`;
+const lecCount = lectures.filter(l => !l.label).length;
 const mmss = t => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
 // 메인 화면에는 '균쌤 강의' 입구 하나만 두고, 강의 목록은 gyun/index.html에서 고른다.
-const gyunSection = lectures.length ? `<div class="subject"><h2>균쌤 강의</h2><span>${lectures.length}강</span></div>
+const gyunSection = lectures.length ? `<div class="subject"><h2>균쌤 강의</h2><span>${lecCount}강${lectures.length > lecCount ? ' + 총정리' : ''}</span></div>
 <div class="exam-list">
   <a class="exam-item gyun-entry" href="gyun/index.html">
-    <div><strong>균쌤 강의 보러 가기</strong><span>1과목 ${lectures.length > 2 ? `${lectures[0].no}~${lectures[lectures.length - 1].no}강` : lectures.map(l => l.no + '강').join(' · ')} · 강의 영상 · 핵심 요약 · 강의 속 문제</span></div>
+    <div><strong>균쌤 강의 보러 가기</strong><span>1과목 ${lecCount > 2 ? `1~${lecCount}강` : lectures.map(lecName).join(' · ')}${lectures.length > lecCount ? ' + 전체 요약' : ''} · 강의 영상 · 핵심 요약 · 강의 속 문제</span></div>
     <span class="btn">들어가기</span>
   </a>
 </div>
@@ -165,9 +168,9 @@ if (lectures.length) {
 </section>
 <div class="days">
 ${lectures.map(l => `  <a class="day-card gyun" href="lec${l.no}.html">
-    <span class="num">${l.no}강</span>
+    <span class="num">${lecName(l)}</span>
     <h3>${esc(l.title)}</h3>
-    <p>${esc(l.topics)} · 영상 ${esc(l.minutes)} · 문제 ${l.questions.length}개</p>
+    <p>${esc(l.topics)} · 영상 ${esc(l.minutes)}${l.questions.length ? ` · 문제 ${l.questions.length}개` : ''}</p>
   </a>`).join('\n')}
 </div>
 <p class="credit">출처: <a href="${lectures[0].channelUrl}" target="_blank" rel="noopener">${esc(lectures[0].channel)} 유튜브 채널</a> 강의를 보고 직접 다시 정리한 개인 학습 노트입니다. 강의 자료(교재)를 옮긴 것이 아니며, 정확한 내용은 원본 강의로 확인하세요.</p>`,
@@ -182,9 +185,9 @@ ${lectures.map(l => `  <a class="day-card gyun" href="lec${l.no}.html">
       e: esc(q.e) + ` <a class="ts" href="https://youtu.be/${l.video}?t=${q.t}" data-t="${q.t}" target="_blank" rel="noopener">▶ 영상 풀이 ${mmss(q.t)}</a>`,
     }))).replace(/</g, '\\u003c');
     write(`gyun/lec${l.no}.html`, page({
-      title: `균쌤 ${l.no}강 | 컴활2급`,
+      title: `균쌤 ${lecName(l)} | 컴활2급`,
       base: '../',
-      crumbs: `<a href="../index.html">전체</a> › <a href="index.html">균쌤 강의</a> › ${l.no}강`,
+      crumbs: `<a href="../index.html">전체</a> › <a href="index.html">균쌤 강의</a> › ${lecName(l)}`,
       body: `<section class="hero">
   <h1>${esc(l.title)}</h1>
   <p>${esc(l.topics)}</p>
@@ -204,7 +207,7 @@ ${sec.items.map(it => `  <li>${it}</li>`).join('\n')}
 ${l.keywords.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('\n')}
 </tbody></table>
 </article>
-<section class="hero" id="quiz-top"><h1 style="font-size:24px">강의 속 문제 ${l.questions.length}개</h1><p>영상에 나온 기출문제입니다. 답을 고른 뒤 [채점하기]를 누르면 해설과 영상 풀이 위치가 나옵니다.</p></section>
+${l.questions.length ? `<section class="hero" id="quiz-top"><h1 style="font-size:24px">강의 속 문제 ${l.questions.length}개</h1><p>영상에 나온 기출문제입니다. 답을 고른 뒤 [채점하기]를 누르면 해설과 영상 풀이 위치가 나옵니다.</p></section>
 <div class="quiz-bar"><span id="progress"></span><a href="#video">영상 보기</a></div>
 <ol class="quiz-list" id="quiz"></ol>
 <div class="result" id="result" hidden></div>
@@ -212,14 +215,14 @@ ${l.keywords.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).jo
   <button class="btn" id="submit" type="button">채점하기</button>
   <button class="btn ghost" id="retry" type="button" hidden>다시 풀기</button>
   <label hidden><input type="checkbox" id="wrong-only"> 틀린 문제만 보기</label>
-</div>
+</div>` : ''}
 <div class="pager">
-  ${prev ? `<a href="lec${prev.no}.html">← ${prev.no}강 · ${short(prev)}</a>` : '<a href="index.html">← 균쌤 강의 목록</a>'}
-  ${next ? `<a href="lec${next.no}.html">${next.no}강 · ${short(next)} →</a>` : '<a href="index.html">균쌤 강의 목록 →</a>'}
+  ${prev ? `<a href="lec${prev.no}.html">← ${lecName(prev)} · ${short(prev)}</a>` : '<a href="index.html">← 균쌤 강의 목록</a>'}
+  ${next ? `<a href="lec${next.no}.html">${lecName(next)} · ${short(next)} →</a>` : '<a href="index.html">균쌤 강의 목록 →</a>'}
 </div>
-<script id="quiz-data" type="application/json">${quiz}</script>
+${l.questions.length ? `<script id="quiz-data" type="application/json">${quiz}</script>
 <script src="../assets/quiz.js"></script>
-<script src="../assets/gyun.js"></script>`,
+` : ''}<script src="../assets/gyun.js"></script>`,
     }));
   });
 }
