@@ -12,6 +12,13 @@ const SUBJECTS = {
   xl: { name: '2과목 스프레드시트 일반', short: '스프레드시트 일반' },
 };
 
+// 모의고사 묶음: 과목별(pc, xl) + 두 과목을 함께 푸는 실전 모의고사(full)
+const GROUPS = {
+  pc: { ...SUBJECTS.pc, desc: '1과목 컴퓨터 일반 — 기출 모의고사(CBT)와 일차별 학습' },
+  xl: { ...SUBJECTS.xl, desc: '2과목 스프레드시트 일반 — 기출 모의고사(CBT)와 일차별 학습' },
+  full: { name: '실전 모의고사', short: '실전 모의고사', desc: '1과목 + 2과목 40문제를 실제 시험처럼 40분 동안 풀어 봅니다.' },
+};
+
 // 과목별 기출 모의고사(CBT): build/exams/<과목>-<회차>.json
 const examDir = path.join(root, 'build', 'exams');
 const exams = fs.existsSync(examDir)
@@ -70,6 +77,16 @@ ${list.map(d => `  <a class="day-card ${key}" href="day${d.day}/index.html">
 `;
 }
 
+const fullExams = exams.filter(x => x.subject === 'full');
+const fullSection = fullExams.length ? `<div class="subject"><h2>실전 모의고사</h2><span>1·2과목 ${fullExams.length}회</span><a class="more" href="full/index.html">전체 보기 →</a></div>
+<div class="exam-list">
+${fullExams.map(x => `  <a class="exam-item" href="full/exam-${x.round}.html">
+    <div><strong>${esc(x.title)}</strong><span>${x.questions.length}문제 · ${x.minutes}분 · 자동 채점</span></div>
+    <span class="btn">풀기</span>
+  </a>`).join('\n')}
+</div>
+` : '';
+
 write('index.html', page({
   title: '컴활2급',
   base: '',
@@ -77,7 +94,7 @@ write('index.html', page({
   <h1>컴퓨터활용능력 2급 필기</h1>
   <p>일차별 핵심정리 · 모의고사 · 음성 듣기</p>
 </section>
-${sections}`,
+${fullSection}${sections}`,
 }));
 
 // 핵심정리 페이지: build/summaries/dayN.html 원본에서 출처 문단과 본문을 꺼내 사이트 틀에 넣는다.
@@ -90,8 +107,9 @@ days.forEach(d => {
   const end = src.search(/<p class="foot"/);
   const content = src.slice(start, end).replace(/<!--[\s\S]*?-->/g, '').trim();
   const pdf = path.join(pdfDir, `컴활2급_${d.day}일차_핵심정리.pdf`);
-  const hasPdf = fs.existsSync(pdf);
-  if (hasPdf) fs.copyFileSync(pdf, path.join(root, `day${d.day}`, 'summary.pdf'));
+  const target = path.join(root, `day${d.day}`, 'summary.pdf');
+  if (fs.existsSync(pdf)) fs.copyFileSync(pdf, target);
+  const hasPdf = fs.existsSync(target); // 원본 폴더가 없어도 이미 있는 PDF는 링크 유지
   write(`day${d.day}/summary.html`, page({
     title: `${d.day}일차 핵심정리 | 컴활2급`,
     base: '../',
@@ -192,7 +210,7 @@ ${paras.length ? `<details class="script">
 });
 
 // 과목 페이지(pc/index.html)와 CBT 모의고사 페이지(pc/exam-1.html)
-for (const [key, s] of Object.entries(SUBJECTS)) {
+for (const [key, s] of Object.entries(GROUPS)) {
   const list = exams.filter(x => x.subject === key);
   if (!list.length) continue;
   const dayLinks = days.filter(d => d.subject === key);
@@ -202,7 +220,7 @@ for (const [key, s] of Object.entries(SUBJECTS)) {
     crumbs: `<a href="../index.html">전체</a> › ${s.short}`,
     body: `<section class="hero">
   <h1>${s.short}</h1>
-  <p>${s.name} — 기출 모의고사(CBT)와 일차별 학습</p>
+  <p>${esc(s.desc)}</p>
 </section>
 <div class="subject"><h2>모의고사</h2><span>${list.length}회</span></div>
 <div class="exam-list">
@@ -211,14 +229,14 @@ ${list.map(x => `  <a class="exam-item" href="exam-${x.round}.html">
     <span class="btn">풀기</span>
   </a>`).join('\n')}
 </div>
-<div class="subject"><h2>일차별 학습</h2><span>${dayLinks.length}일</span></div>
+${dayLinks.length ? `<div class="subject"><h2>일차별 학습</h2><span>${dayLinks.length}일</span></div>
 <div class="days">
 ${dayLinks.map(d => `  <a class="day-card ${key}" href="../day${d.day}/index.html">
     <span class="num">${d.day}일차</span>
     <h3>${esc(d.title)}</h3>
     <p>${esc(d.topics)}</p>
   </a>`).join('\n')}
-</div>`,
+</div>` : ''}`,
   }));
 
   for (const x of list) {
@@ -236,7 +254,7 @@ ${dayLinks.map(d => `  <a class="day-card ${key}" href="../day${d.day}/index.htm
     <dl>
       <dt>문항 수</dt><dd>${x.questions.length}문제 (4지선다)</dd>
       <dt>제한 시간</dt><dd>${x.minutes}분</dd>
-      <dt>합격 기준</dt><dd>과목당 60점 이상 (평균 60점 이상)</dd>
+      <dt>합격 기준</dt><dd>과목당 40점 이상, 평균 60점 이상</dd>
     </dl>
     <ul>
       <li>한 화면에 한 문제씩 나옵니다. 보기를 누르면 답이 표기되고, 같은 보기를 다시 누르면 취소됩니다.</li>
@@ -261,6 +279,7 @@ ${dayLinks.map(d => `  <a class="day-card ${key}" href="../day${d.day}/index.htm
     <div class="cbt-main">
       <div class="cbt-qhead"><span class="num" id="q-num">1</span><span>번</span><span class="prog" id="progress"></span></div>
       <p id="q-text"></p>
+      <div class="cbt-figs" id="q-fig"></div>
       <div class="cbt-opts" id="q-opts"></div>
       <div class="cbt-nav">
         <button class="btn ghost" id="prev" type="button">‹ 이전</button>

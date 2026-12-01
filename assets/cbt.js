@@ -41,6 +41,76 @@
     window.scrollTo(0, 0);
   }
 
+  // ---------- 그림 자료 (박스·시트 표·막대 차트) ----------
+  // q.fig: [{type:'box', lines:[...], mono?}, {type:'sheet', cols:['A',...], rows:[['1','값',...]]},
+  //         {type:'chart', title, labels:[...], values:[...], max?}]
+  function el(tag, cls, text) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function renderFigs(figs) {
+    const wrap = document.createDocumentFragment();
+    (figs || []).forEach(f => {
+      if (f.type === 'box') {
+        const box = el('div', 'fig-box' + (f.mono ? ' mono' : ''));
+        f.lines.forEach(line => box.appendChild(el('div', null, line)));
+        wrap.appendChild(box);
+      } else if (f.type === 'sheet') {
+        const scroll = el('div', 'fig-sheet');
+        const t = el('table');
+        const head = el('tr');
+        head.appendChild(el('th', 'corner', ''));
+        f.cols.forEach(c => head.appendChild(el('th', null, c)));
+        t.appendChild(head);
+        f.rows.forEach(r => {
+          const tr = el('tr');
+          tr.appendChild(el('th', null, r[0]));
+          r.slice(1).forEach(v => tr.appendChild(el('td', /^[-+]?[\d.,]+$/.test(v) ? 'num' : null, v)));
+          t.appendChild(tr);
+        });
+        scroll.appendChild(t);
+        wrap.appendChild(scroll);
+      } else if (f.type === 'chart') {
+        wrap.appendChild(renderChart(f));
+      }
+    });
+    return wrap;
+  }
+  function renderChart(f) {
+    const NS = 'http://www.w3.org/2000/svg';
+    const W = 360, H = 200, L = 34, R = 10, T = 30, B = 26;
+    const max = f.max || Math.max(...f.values);
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', `${f.title}: ` + f.labels.map((l, i) => `${l} ${f.values[i]}`).join(', '));
+    const add = (tag, attrs, text) => {
+      const n = document.createElementNS(NS, tag);
+      Object.entries(attrs).forEach(([k, v]) => n.setAttribute(k, v));
+      if (text != null) n.textContent = text;
+      svg.appendChild(n);
+      return n;
+    };
+    add('text', { x: W / 2, y: 18, 'text-anchor': 'middle', class: 'c-title' }, f.title);
+    const ph = H - T - B, pw = W - L - R, step = max / 6 >= 10 ? 10 : max / 6;
+    for (let v = 0; v <= max; v += step) {
+      const y = T + ph - v / max * ph;
+      add('line', { x1: L, x2: W - R, y1: y, y2: y, class: 'c-grid' });
+      add('text', { x: L - 6, y: y + 4, 'text-anchor': 'end', class: 'c-axis' }, String(v));
+    }
+    const slot = pw / f.values.length, bw = Math.min(28, slot * 0.5);
+    f.values.forEach((v, i) => {
+      const h = v / max * ph, x = L + slot * i + (slot - bw) / 2;
+      add('rect', { x, y: T + ph - h, width: bw, height: h, rx: 2, class: 'c-bar' });
+      add('text', { x: x + bw / 2, y: H - 8, 'text-anchor': 'middle', class: 'c-axis' }, f.labels[i]);
+    });
+    const box = el('div', 'fig-chart');
+    box.appendChild(svg);
+    return box;
+  }
+
   // ---------- 타이머 ----------
   function fmt(s) { return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; }
   function tick() {
@@ -62,6 +132,7 @@
     const q = qs[i];
     $('q-num').textContent = `${i + 1}`;
     $('q-text').textContent = q.q;
+    $('q-fig').replaceChildren(renderFigs(q.fig));
     $('q-opts').innerHTML = q.o.map((opt, j) => `
       <button type="button" class="cbt-opt${answers[i] === j ? ' on' : ''}" data-j="${j}" aria-pressed="${answers[i] === j}">
         <span class="mark">${marks[j]}</span><span class="txt"></span>
@@ -149,12 +220,25 @@
     store.clear();
     document.body.classList.remove('cbt-running', 'sheet-open');
     const score = qs.filter((q, i) => answers[i] === q.a).length;
-    const pct = Math.round(score / N * 100);
-    const pass = pct >= 60;
+    // 합격 기준: 과목당 40점 이상, 평균 60점 이상
+    const NAMES = { pc: '1과목 컴퓨터 일반', xl: '2과목 스프레드시트 일반' };
+    const subj = [...new Set(qs.map(q => q.s).filter(Boolean))];
+    const parts = subj.map(k => {
+      const idx = qs.map((q, i) => i).filter(i => qs[i].s === k);
+      const got = idx.filter(i => answers[i] === qs[i].a).length;
+      return { name: NAMES[k] || k, got, total: idx.length, pct: Math.round(got / idx.length * 100) };
+    });
+    const pct = parts.length > 1 ? Math.round(parts.reduce((a, p) => a + p.pct, 0) / parts.length) : Math.round(score / N * 100);
+    const cut = parts.length > 1 ? parts.some(p => p.pct < 40) : pct < 40;
+    const pass = pct >= 60 && !cut;
+    const verdict = pass ? '합격 (과목당 40점 이상, 평균 60점 이상)'
+      : cut ? '불합격 (40점 미만 과목이 있어 과락)'
+      : '불합격 (평균 60점 미만)';
     $('exam').hidden = true;
     $('result').hidden = false;
-    $('score').innerHTML = `<strong>${pct}점</strong><span>${score} / ${N}문제 정답 · 소요 ${fmt(exam.minutes * 60 - Math.max(remaining, 0))}</span>
-      <em class="${pass ? 'pass' : 'fail'}">${pass ? '과목 기준 통과 (60점 이상)' : '과목 기준 미달 (60점 미만)'}</em>`;
+    $('score').innerHTML = `<strong>${parts.length > 1 ? '평균 ' : ''}${pct}점</strong><span>${score} / ${N}문제 정답 · 소요 ${fmt(exam.minutes * 60 - Math.max(remaining, 0))}</span>
+      <em class="${pass ? 'pass' : 'fail'}">${verdict}</em>`
+      + (parts.length > 1 ? `<ul class="subj-scores">${parts.map(p => `<li class="${p.pct < 40 ? 'cut' : ''}"><span>${p.name}</span><b>${p.pct}점</b><small>${p.got} / ${p.total}문제${p.pct < 40 ? ' · 과락' : ''}</small></li>`).join('')}</ul>` : '');
     $('result-grid').innerHTML = qs.map((q, i) => {
       const ok = answers[i] === q.a;
       return `<a href="#r${i + 1}" class="cell ${ok ? 'ok' : 'ng'}"><span class="n">${i + 1}</span><span class="a">${ok ? 'O' : 'X'}</span></a>`;
@@ -166,8 +250,9 @@
       const li = document.createElement('li');
       li.id = `r${i + 1}`;
       li.className = `q ${ok ? 'right' : 'wrong'}`;
-      li.innerHTML = `<p class="q-text"><b>${i + 1}.</b> <span></span></p><div class="opts"></div><div class="explain"></div>`;
+      li.innerHTML = `<p class="q-text"><b>${i + 1}.</b> <span></span></p><div class="cbt-figs"></div><div class="opts"></div><div class="explain"></div>`;
       li.querySelector('.q-text span').textContent = q.q;
+      li.querySelector('.cbt-figs').appendChild(renderFigs(q.fig));
       const opts = li.querySelector('.opts');
       q.o.forEach((opt, j) => {
         const d = document.createElement('div');

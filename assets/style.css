@@ -282,3 +282,30 @@ body.cbt-running .site-head, body.cbt-running .site-foot { display: none; }
   .cbt-top .title { width: 100%; }
 }
 .exam-item span.btn { color: #fff; font-size: 14px; }
+
+/* CBT 그림 자료: 박스·시트 표·막대 차트 */
+.cbt-figs { display: grid; gap: 10px; margin: 0 0 16px; justify-items: start; }
+.cbt-figs:empty { display: none; }
+.fig-box { border: 1px solid var(--text); padding: 10px 14px; font-size: calc(var(--cbt-font) - 1px); line-height: 1.65; max-width: 100%; }
+.fig-box.mono { font-family: ui-monospace, Consolas, monospace; font-size: calc(var(--cbt-font) - 2px); }
+.fig-sheet { max-width: 100%; overflow-x: auto; }
+.fig-sheet table { border-collapse: collapse; font-size: calc(var(--cbt-font) - 2px); }
+.fig-sheet th, .fig-sheet td { border: 1px solid var(--line); padding: 4px 10px; white-space: nowrap; }
+.fig-sheet th { background: var(--bg); color: var(--muted); font-weight: 500; text-align: center; }
+.fig-sheet td { background: var(--surface); }
+.fig-sheet td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.fig-chart { width: 100%; max-width: 380px; border: 1px solid var(--line); border-radius: 8px; padding: 6px; background: var(--surface); }
+.fig-chart svg { display: block; width: 100%; height: auto; }
+.fig-chart .c-title { font-size: 13px; font-weight: 700; fill: var(--text); }
+.fig-chart .c-axis { font-size: 11px; fill: var(--muted); }
+.fig-chart .c-grid { stroke: var(--line); stroke-width: 1; }
+.fig-chart .c-bar { fill: var(--accent); }
+.quiz-list .cbt-figs { --cbt-font: 16px; margin: 0 0 10px; }
+
+/* 과목별 점수 */
+.subj-scores { list-style: none; margin: 8px 0 0; padding: 0; width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; }
+.subj-scores li { display: flex; align-items: baseline; gap: 8px; padding: 10px 12px; border-radius: 10px; background: var(--bg); }
+.subj-scores li span { margin-right: auto; color: var(--text); }
+.subj-scores li b { font-size: 20px; }
+.subj-scores li small { color: var(--muted); }
+.subj-scores li.cut b, .subj-scores li.cut small { color: var(--danger); }
