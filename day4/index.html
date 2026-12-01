@@ -6,6 +6,7 @@
 <title>4일차 소프트웨어 · 멀티미디어 | 컴활2급</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="../assets/style.css">
+<meta name="robots" content="noindex, nofollow">
 </head>
 <body>
 <header class="site-head"><div class="wrap">
@@ -13,20 +14,15 @@
   <span class="crumbs"><a href="../index.html">전체</a> › 4일차</span>
 </div></header>
 <main class="wrap">
-<section class="hero">
-  <h1>4일차 · 소프트웨어 · 멀티미디어</h1>
-  <p>1과목 컴퓨터 일반 — 소프트웨어 분류, 프로그래밍·웹 언어, 멀티미디어 기술과 파일 형식</p>
-</section>
-<nav class="menu">
-  <a href="summary.html"><span class="icon">📘</span><strong>핵심정리</strong><span>강의 내용과 시험 함정 정리</span></a>
-  <a href="quiz.html"><span class="icon">📝</span><strong>모의고사</strong><span>20문제 · 자동 채점과 해설</span></a>
-  <a href="audio.html"><span class="icon">🎧</span><strong>음성 듣기</strong><span>핵심정리를 귀로 복습</span></a>
-</nav>
-<div class="pager">
-  <span><a href="../day3/index.html">← 3일차</a></span>
-  <span><a href="../day5/index.html">5일차 →</a></span>
-</div>
+<form class="lock-gate" id="lock-gate" hidden>
+  <h1>🔒 암호를 입력하세요</h1>
+  <p>이 사이트는 암호를 아는 사람만 볼 수 있습니다. 한 번 입력하면 이 기기에서는 다시 묻지 않습니다.</p>
+  <div class="row"><input type="password" id="lock-pw" inputmode="numeric" autocomplete="current-password" aria-label="암호" required><button class="btn" type="submit">열기</button></div>
+  <p class="lock-msg" id="lock-msg" role="alert"></p>
+</form>
+<script id="locked" type="application/json">{"salt":"tPaX621vI0ySIyRy77GNQg==","iter":600000,"iv":"wy7sMJnXBW9qMII+","ct":"rZFrL7AiucGCfYfYDqywz+b6JHl3GfZMxU/DwtVXItzbRzjIw3Lokna2V5eSecDyLr4gA8Mv5GD4aXV4T1DAPhwLVnpKs5UIdkTFyCNyEAQnMMXaZoSFEld8qJUIGt/tJ2Xl98q6ZCYhJR7OEhD0RcrTcXuHj+NqwKSar53xTSr3PSuWT/R3Zp3Af/bJLPisza80GozrgDmrufiit53ViBBDEw3qSU7ICbaRz7mc1Ip6+20oQ7yu4Xj3HKAcYo7D95ZY7ukaJjgReb6OdHc3bLRIAwZA0p3htNazscKZRq/N69hKajykGcEnKOU+BEsmXe85YrLZJIVc+TKgKyyp4UL3YG91Uaa175qdphaqD6+1ynTEJEfvZHgsn0sNBZxczwnC8HeXVxcli8v1LghoaCn/+Es0i56MNViIOd0ZjeN6gkfP2OZT2pCfbxfi+FOFKcxmxkS/zs+47mE1iVwldd0sXqGaBwBD46HUlpJejkBvWMylqZnCKILrrUGfvtAfS5Cj8FU1vrrGbVETa00NoO4mG5dOLNWcQhOgZEsHk55dZIgtPR5H6VfQ4rYVzSWp9+Fs4uMnW/M5pVdw0MHJIaEHwEATPSwdBLQDJyWU6UASwhpApVp08zeL3LRdXX3G4Sm7KYgNQIZlBRIO+1xYO1Nziu7febQnTfoCQg8MBz4RA0NQChX6Ee7hWLXKaeg9wUD6KR8DQvZAVLqn00+T097SI3e/FXKP7NIWvm+Dy7I/UnNq5h609XvzfD7Gg1asjnU463Oqb8vhfHfWrWlFqcEVphek4ofDUNKsR5X/mHNaVHaKtnxre3rZNY7uCPO2r8Sy9rED2HylvXu6jVCdGXA8RV4NnT1NGfyxa0QZMFlIRTHs3hUwNZ+8B2Mprr3FY4tmmgOwDYclVDkJOb0/LoVZGGSGIgIbccc9ArIValTXaxwniXPbKJvEI4wnE+iKVfMFOb34YGjMkNb2t9dipSZ30c917o8p7mPG1lmIkfQF/S1Wivgma1onUOo6b92XJZA03lFD33qafiSV40tZ/T0peBEudvm+AjJftHEOukTauifpiuH+D3CMpJ8+"}</script>
+<script src="../assets/lock.js"></script>
 </main>
-<footer class="site-foot"><div class="wrap">컴퓨터활용능력 2급 필기 10일 합격 챌린지 강의를 바탕으로 정리한 개인 학습 자료입니다. 시험 범위와 세부 내용은 교재와 기출문제로 함께 확인하세요.</div></footer>
+<footer class="site-foot"><div class="wrap">컴퓨터활용능력 2급 필기 10일 합격 챌린지 강의를 바탕으로 정리한 개인 학습 자료입니다. 시험 범위와 세부 내용은 교재와 기출문제로 함께 확인하세요. <button class="linkish" id="lock-now" type="button">이 기기에서 잠그기</button></div></footer>
 </body>
 </html>

@@ -309,3 +309,31 @@ body.cbt-running .site-head, body.cbt-running .site-foot { display: none; }
 .subj-scores li b { font-size: 20px; }
 .subj-scores li small { color: var(--muted); }
 .subj-scores li.cut b, .subj-scores li.cut small { color: var(--danger); }
+
+/* 사이트 잠금 */
+.lock-gate { max-width: 420px; margin: 60px auto; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 24px; }
+.lock-gate h1 { font-size: 22px; margin: 0 0 8px; }
+.lock-gate p { color: var(--muted); font-size: 14px; margin: 0 0 16px; }
+.lock-gate .row { display: flex; gap: 8px; }
+.lock-gate input { flex: 1; min-width: 0; font: inherit; font-size: 18px; letter-spacing: .2em; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--text); }
+.lock-gate input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.lock-gate .lock-msg { color: var(--danger); margin: 10px 0 0; min-height: 1.4em; }
+.linkish { background: none; border: 0; padding: 0; font: inherit; color: var(--muted); text-decoration: underline; cursor: pointer; }
+
+/* 균쌤 강의 */
+:root { --gyun: #7a4fc4; --gyun-soft: #efe8fb; }
+@media (prefers-color-scheme: dark) { :root { --gyun: #b99af0; --gyun-soft: #2c2440; } }
+.day-card.gyun .num { color: var(--gyun); background: var(--gyun-soft); }
+.credit { font-size: 13.5px; color: var(--muted); background: var(--surface); border: 1px dashed var(--line); border-radius: 10px; padding: 10px 12px; margin: 0 0 16px; }
+.video-wrap { position: relative; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #000; box-shadow: var(--shadow); scroll-margin-top: 70px; }
+.video-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.chapters { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 14px 18px; margin: 16px 0; }
+.chapters h2 { font-size: 16px; margin: 0 0 8px; }
+.chapters ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 4px 16px; }
+.chapters li { display: flex; gap: 10px; align-items: baseline; font-size: 14.5px; }
+a.ts { flex: none; font-size: 13px; font-weight: 700; color: var(--gyun); text-decoration: none; background: var(--gyun-soft); border-radius: 999px; padding: 1px 9px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+a.ts:hover { text-decoration: underline; }
+.gyun-note section { margin-bottom: 8px; }
+.gyun-note h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.gyun-note li { margin: 4px 0; }
+.gyun-note table th { white-space: nowrap; }

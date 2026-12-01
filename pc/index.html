@@ -6,6 +6,7 @@
 <title>컴퓨터 일반 | 컴활2급</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="../assets/style.css">
+<meta name="robots" content="noindex, nofollow">
 </head>
 <body>
 <header class="site-head"><div class="wrap">
@@ -13,62 +14,15 @@
   <span class="crumbs"><a href="../index.html">전체</a> › 컴퓨터 일반</span>
 </div></header>
 <main class="wrap">
-<section class="hero">
-  <h1>컴퓨터 일반</h1>
-  <p>1과목 컴퓨터 일반 — 기출 모의고사(CBT)와 일차별 학습</p>
-</section>
-<div class="subject"><h2>모의고사</h2><span>5회</span></div>
-<div class="exam-list">
-  <a class="exam-item" href="exam-1.html">
-    <div><strong>컴퓨터 일반 모의고사 1회</strong><span>2024년 제1회 컴퓨터활용능력 2급 필기 기출 (1과목 컴퓨터 일반) · 20문제 · 20분</span></div>
-    <span class="btn">풀기</span>
-  </a>
-  <a class="exam-item" href="exam-2.html">
-    <div><strong>컴퓨터 일반 모의고사 2회</strong><span>2024년 제2회 컴퓨터활용능력 2급 필기 기출 (1과목 컴퓨터 일반) · 20문제 · 20분</span></div>
-    <span class="btn">풀기</span>
-  </a>
-  <a class="exam-item" href="exam-3.html">
-    <div><strong>컴퓨터 일반 모의고사 3회</strong><span>2024년 제3회 컴퓨터활용능력 2급 필기 기출 (1과목 컴퓨터 일반) · 20문제 · 20분</span></div>
-    <span class="btn">풀기</span>
-  </a>
-  <a class="exam-item" href="exam-4.html">
-    <div><strong>컴퓨터 일반 모의고사 4회</strong><span>2023년 제1회 컴퓨터활용능력 2급 필기 기출 (1과목 컴퓨터 일반) · 20문제 · 20분</span></div>
-    <span class="btn">풀기</span>
-  </a>
-  <a class="exam-item" href="exam-5.html">
-    <div><strong>컴퓨터 일반 모의고사 5회</strong><span>2023년 제2회 컴퓨터활용능력 2급 필기 기출 (1과목 컴퓨터 일반) · 20문제 · 20분</span></div>
-    <span class="btn">풀기</span>
-  </a>
-</div>
-<div class="subject"><h2>일차별 학습</h2><span>5일</span></div>
-<div class="days">
-  <a class="day-card pc" href="../day1/index.html">
-    <span class="num">1일차</span>
-    <h3>운영체제 · Windows</h3>
-    <p>운영체제 개념·운영 방식, Windows 특징과 단축키, 휴지통·바로 가기 아이콘</p>
-  </a>
-  <a class="day-card pc" href="../day2/index.html">
-    <span class="num">2일차</span>
-    <h3>파일 탐색기 · Windows 설정</h3>
-    <p>파일 탐색기·보조 프로그램, Windows 설정, 관리 도구·장치 관리자·작업 관리자</p>
-  </a>
-  <a class="day-card pc" href="../day3/index.html">
-    <span class="num">3일차</span>
-    <h3>컴퓨터 구조 · 기억장치</h3>
-    <p>컴퓨터 분류·자료 표현, CPU·주기억장치, 보조기억장치·입출력장치</p>
-  </a>
-  <a class="day-card pc" href="../day4/index.html">
-    <span class="num">4일차</span>
-    <h3>소프트웨어 · 멀티미디어</h3>
-    <p>소프트웨어 분류, 프로그래밍·웹 언어, 멀티미디어 기술과 파일 형식</p>
-  </a>
-  <a class="day-card pc" href="../day5/index.html">
-    <span class="num">5일차</span>
-    <h3>네트워크 · 인터넷 · 보안</h3>
-    <p>네트워크 구성·OSI·프로토콜, 인터넷·IPv6, 바이러스와 정보 보안</p>
-  </a>
-</div>
+<form class="lock-gate" id="lock-gate" hidden>
+  <h1>🔒 암호를 입력하세요</h1>
+  <p>이 사이트는 암호를 아는 사람만 볼 수 있습니다. 한 번 입력하면 이 기기에서는 다시 묻지 않습니다.</p>
+  <div class="row"><input type="password" id="lock-pw" inputmode="numeric" autocomplete="current-password" aria-label="암호" required><button class="btn" type="submit">열기</button></div>
+  <p class="lock-msg" id="lock-msg" role="alert"></p>
+</form>
+<script id="locked" type="application/json">{"salt":"tPaX621vI0ySIyRy77GNQg==","iter":600000,"iv":"hZ9X6xkAlTODrfZu","ct":"ye+jOI39MiL/UVnyMGkd4TWWKT34s971RFvNsB8kkW6psmfPBJjyBz5A/5hJu41b0EoD6BzkFp4vstYc+zEA871iiguWR9NhZggMWe7VFuLi6DSbKKYP/GCVULjwweb3s5Xt1HcFQjFkPGkrqx8pyXlB0tK+sV8QC02BkZOsUb2VcO1jAVt81T6lN4ECk8VBYJLOctk84JGN1H4a/6ci8S+x4CyT4GG6/wRUa3XCFEDytxy9si/GzGSKzI+l6itkWB9pDGJlR1FhSLOqiKRSrZaaVhFAKh8/l/SH9lUHkH7RId1M9sPCke0LmnvsdJLfW5IS2al0H0OR2BmB4abPreNiku/4Pao4xrejEEbUAU+rwfpuThK5mTjtlF7x3rGvplTTJfOLpJHoJqaMVae/r91OpjiUHUv0qt4cZOy3MXrw93P3C/muBx1EHpNGVtvh+3lwg+lgVeREszF9w8laAAjhPORXm7eswwTgegQmLLDAx4xiuv9/3QA0nbfrR1CbqwZQNLbV54mPmNpvmQDulKISxaVJGdrnYtaW34Ddvr/35ELAGOHxG+ouHtLKOCgd5aCaalBw8rYUkG3v44ozwhRkQHOhD0ic9WCs6bIdP+wSHgfZdEmK8eifZEmnCZpqNNdsGmVdBDJc/JJ4WCUDBT6foSLCT3kZpk22CVlPsAOJkWvPmseB2CF1VejdNgP0M/l8cpivdVu9w8qVr5ApOkMXg8Tg5tSXZilRLzFDzOoi+TjG186T5We3t5TCf5BhQY8IU9lbUUxBcd104Byv4V0J32K0JPwqgR+FwvlCZiJe7jEByazuhN5ewXMPUFofq/jRhrnIsrOm0rikJWgwVp9vm2N5iHL4cD+0jdBKxFpXR+micP6zKP9eKJGehweCOrUzQqxLYL4SRYK21VA3Zqiu9Sz/EtPJAVadtw4TORJNTZ8kVesqySUg0aJgFS4hBiMpwSxyVbEKOPoxIq9+V20zw75iKORZMO9Opsr0ApNSVFUhkWVw0TYUT2hSKoR1wqmnEvtQ4/W0fZHhgGVriRUCdKDsHS8lsXLV1A06Dv562D7CRvy7+XuWsjAzR9grfv/X4itEIYWHR6Ct1YjlCkLZCudq9xwiTWlMx7NdYaVfQcR8hGQnHMI0uB/2Gd+A8YsW6H7GGgZ6LOsnGWCjeW67Eekmmk0z6hRbklVVdq9luRKJy/ffhjpWRnmZlPvuIjTkvqTgb+VzP+NeV19MXXep1TS6T8ilaILaUrA6j1JoZUE3O6AmLsj4JzXyAkx/IyXcNC1CNvxDNO/DVrP057n4XUjc9vXF8NFIpQDe5wyTLsq/nMCX4KkNItpYjwRGjrcqXRP8G1Va8bDIFcH2zutBeV6cP2NMK9YKhUbCCzD1e0n01I2lBqz2jyat1lOIzdYANUYuq+8t7fAQiDF42cFKhhkdpKAAG7KWgZJFjcKAbCxL/z/Z05DsUprNBLL9gJXR+N+fyA3ywOyiHmQ8YaQ8B6YJl5IHMsfOIM3cJc3w09eSt3KZyI4KOwdowM1ELpaPfw/aG1s1b3ppA7ly8EVbdWlrYGqutyBWr2dh3GY2y0dhuhEUyZCIrxd6Tq/Vixw9dvchjK887s5m9QfSOyy95XmCurr2oNuPutUKiWu/RK/XjgEOjOuHiezt6ehg0S8HU7oCk9gBAsweKdxk+iB/HEdaZVlh7lit4A/yfgxykzUqMvqBooV6dY3fr0EGr/ZBYdkv3oGLNX3296tyewuLLNpsII4uKkNtqS62yNzc4Gt7JrmER+bkOji2JcUVl29iPkcWr3ZoXaKrxJYdudGxfiVppaOKrID0ckXuGLumMk58j8azzeukF6l99PdDvXppZXUN2pO97ua99mQ8UFn/pfhfuAyvFa4JdNvYwEIdNstUO/XXaVDXMPd3zzbjA6Do+y+w8Uq7CDBpt1XJW5McT5EyNPI/Apc/+pclIsyLM1l+MUF7nFFKuRRSwNlM/OKuxbYlSu6A8K4brTXu70kbmWKIN10Dsq4pterPC+y3KKOrKFh4PPsO5QEsDIPbF03vwlpglc2aN9/9wGD6z5sayCFKK1686e+UZuRHbZqZDZSnIkorKWw9pgnn9fkfHJO7a+pZM3BOWONN9iCzV+mX4HFnb16X2F3+ehRHmXLOjdcW2ppTmzsJdz/TyE6r7Tycq8osy7FzAOT8pj6DSvgk8epMrK8nFpyNQE7JDCvMwx21VcdnzHYib2vFcFMW37Qld5aVg8ehfngzXRJdQD31BXPQsEDGROPwxwcy+7Yy2G9td8IvHjgoVY6ynJ21AGr6ymcUGvdqJC6ywGnFcLPEzD6F8QoVwlurCiRMpuyGPgAsEVH9RXUNAMpfFgm/GVy5v0fOw+phDd9yiRUHpJotPVsrQ9kcbZqg55GwCSIqOBqMo5tdFBy6/Ui7WZrCC9jra4C0Ys0hXHN0HsMGB4mtDw2nvKXVhWMGu2VILu8Wxa+m5+C3HLGLB5XcfU/3xhLvb5cRaKQPzOxSavHV7tngXoCTAvUzudNs+topsgFUG4+4wrLWyRsnEEFptd8quT+hbeREuwLWNqAMjyPlmsET3rXswyn+x4FEjFu7vUqv6v2PnQ7ErEo2uXqgC+97+uGfs42mH0gFJrAUkiucI7UyjHI0sYOvz6kxG73jDSk+KqFQ4vU3g1/TE0vJeWw6GEa7stGR7OOWCNAPE0v00A9oLE095XPcx91yO26YT3ziHPxcfpBC/2MO4zAtbuJT5IEdvTdDtjC5DgQPyQ3Ns1m/+QupfIzXvFafph2JUKJGp3xD/Q7ZACuXBoDwhqkg1DxF2+UG+Jix5Vf5D637neMyrBT6x3ZbhKnEOaZaXZvYwWo6KeLd9d7/+bnm8Wb4AoykvKGzpC3Yps+WKMQZjhk6K8+uzW/fYbh3pD1TO1p4nPbh17jt/2nbiaLqp3NjDB8PL/FWmlKXjc+7/XJqu1L0pH2S6t8V3CLn0/aQAVNhDCtoIS374F+XM9cLbyC340A4ZCamfkOMeGJCbtkL+WbNGtevSzded/u96+6iX5Zr96ZvSp/H2WxFPhMORBI3RhWs2lgU1koxszTIpJ3nzxrXAprFx7hgkKv0PwvJxdFN/2i+X+Svyjz6UnsPLfPzYDWuvzsy0/OOpJocJIuV91U1dLjXZKpIfNkXgc/PlVykBupRbmmQWaC5zDOZafCYvRuLURf9CQY6ctXfsnIZfCk8JfWtOUf0PxG4geAwuH6VAROAOw7Zj6bBpWVLIIwEZfsjA1ANM53tGPNXwuQlU2RBIeIq/OHuitsefjCWN224+CXfserkCc0RCSukf6ve+kvGjYJQANMfi+KSw4I3l7B26jRXymoHsHLfFebnRT7i9l/LT+1fx0rBYTCSNCOrncHboOaKhpI8jhsJKzgouWEmh/sQshLqtr8c98p8a3YgM4bI1jPY8hgVG0P+96D6as39zVVlI4kgeNDADZE11QRfxOlGtcjJdZBT1YI7yOR0Ui9qjSrxJo8ZpRqmL1yjV2WmFeCpWepTp+xmsAcIOv/SrzxQaTrHu2LU3zPV4+Fx61+WYt0Va2mqU3lqMciD8b1YZcmnc5VPffu2kll3ZHIJBEXu+ZiidFxLrBLd/tEerUOBQvV7johnPrx+hfSY6Qm8fKeDWQeRM5UMe4gPsd5oBgc/gxeDcgeKCTeQbb6L8VJz4c0IgKiwOdSuz0I50sejquo9l+Q8AxV+dp65V2eufoPK449RftIPCd/wMv4PKzu9FzY5Eo9+lSfTWl3yJ44UpPz5ox8GBOvxZq7RvgBsU3y/lZ65xDRFoKV+mlMHpjQNdPsdGlpPjfc284bGvPJR/p5m2SbVKGVk8FMuLeb2Zgu5GhCh6+TAkvuLcgpcg1NY+mXZ1+mEL+BNCx46/AxHQFhwVg/VVd0UQcM="}</script>
+<script src="../assets/lock.js"></script>
 </main>
-<footer class="site-foot"><div class="wrap">컴퓨터활용능력 2급 필기 10일 합격 챌린지 강의를 바탕으로 정리한 개인 학습 자료입니다. 시험 범위와 세부 내용은 교재와 기출문제로 함께 확인하세요.</div></footer>
+<footer class="site-foot"><div class="wrap">컴퓨터활용능력 2급 필기 10일 합격 챌린지 강의를 바탕으로 정리한 개인 학습 자료입니다. 시험 범위와 세부 내용은 교재와 기출문제로 함께 확인하세요. <button class="linkish" id="lock-now" type="button">이 기기에서 잠그기</button></div></footer>
 </body>
 </html>

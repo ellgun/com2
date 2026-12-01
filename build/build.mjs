@@ -27,6 +27,49 @@ const exams = fs.existsSync(examDir)
       .sort((a, b) => a.round - b.round)
   : [];
 
+// 사이트 잠금: 모든 페이지의 본문(<main>)을 암호로 AES-GCM 암호화한다.
+// 암호는 파일에 적지 않고 빌드할 때 환경 변수 COM2_PASSWORD로만 받는다. 솔트·반복 횟수는 build/lock.json.
+import crypto from 'crypto';
+const lockCfgFile = path.join(root, 'build', 'lock.json');
+const lockCfg = fs.existsSync(lockCfgFile) ? JSON.parse(fs.readFileSync(lockCfgFile, 'utf8')) : null;
+let lockKey = null;
+if (lockCfg) {
+  const pw = process.env.COM2_PASSWORD;
+  if (!pw) { console.error('사이트 잠금이 켜져 있습니다. COM2_PASSWORD 환경 변수로 암호를 넣고 다시 실행하세요.'); process.exit(1); }
+  lockKey = crypto.pbkdf2Sync(pw, Buffer.from(lockCfg.salt, 'base64'), lockCfg.iterations, 32, 'sha256');
+  // 이미 공개된 페이지와 같은 암호인지 확인용 값 (암호 자체는 남지 않음)
+  const check = crypto.createHash('sha256').update(lockKey).digest('base64');
+  if (lockCfg.check && lockCfg.check !== check) { console.error('암호가 기존 사이트 암호와 다릅니다. 암호를 바꾸려면 build/lock.json의 check 값을 지우고 다시 실행하세요.'); process.exit(1); }
+  if (!lockCfg.check) { lockCfg.check = check; fs.writeFileSync(lockCfgFile, JSON.stringify(lockCfg, null, 2) + '\n'); }
+}
+function lockMain(html, base) {
+  if (!lockKey) return html;
+  return html.replace(/<main class="wrap">\n([\s\S]*)\n<\/main>/, (_, body) => {
+    const iv = crypto.randomBytes(12);
+    const c = crypto.createCipheriv('aes-256-gcm', lockKey, iv);
+    const ct = Buffer.concat([c.update(body, 'utf8'), c.final(), c.getAuthTag()]);
+    const payload = JSON.stringify({ salt: lockCfg.salt, iter: lockCfg.iterations, iv: iv.toString('base64'), ct: ct.toString('base64') });
+    return `<main class="wrap">
+<form class="lock-gate" id="lock-gate" hidden>
+  <h1>🔒 암호를 입력하세요</h1>
+  <p>이 사이트는 암호를 아는 사람만 볼 수 있습니다. 한 번 입력하면 이 기기에서는 다시 묻지 않습니다.</p>
+  <div class="row"><input type="password" id="lock-pw" inputmode="numeric" autocomplete="current-password" aria-label="암호" required><button class="btn" type="submit">열기</button></div>
+  <p class="lock-msg" id="lock-msg" role="alert"></p>
+</form>
+<script id="locked" type="application/json">${payload}</script>
+<script src="${base}assets/lock.js"></script>
+</main>`;
+  }).replace('</head>', '<meta name="robots" content="noindex, nofollow">\n</head>');
+}
+
+// 균쌤 강의 노트: build/gyun/lecN.json
+const gyunDir = path.join(root, 'build', 'gyun');
+const lectures = fs.existsSync(gyunDir)
+  ? fs.readdirSync(gyunDir).filter(f => /^lec\d+\.json$/.test(f))
+      .map(f => JSON.parse(fs.readFileSync(path.join(gyunDir, f), 'utf8')))
+      .sort((a, b) => a.no - b.no)
+  : [];
+
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 function page({ title, base, crumbs, body }) {
@@ -47,7 +90,7 @@ function page({ title, base, crumbs, body }) {
 <main class="wrap">
 ${body}
 </main>
-<footer class="site-foot"><div class="wrap">컴퓨터활용능력 2급 필기 10일 합격 챌린지 강의를 바탕으로 정리한 개인 학습 자료입니다. 시험 범위와 세부 내용은 교재와 기출문제로 함께 확인하세요.</div></footer>
+<footer class="site-foot"><div class="wrap">컴퓨터활용능력 2급 필기 10일 합격 챌린지 강의를 바탕으로 정리한 개인 학습 자료입니다. 시험 범위와 세부 내용은 교재와 기출문제로 함께 확인하세요.${lockCfg ? ' <button class="linkish" id="lock-now" type="button">이 기기에서 잠그기</button>' : ''}</div></footer>
 </body>
 </html>
 `;
@@ -56,7 +99,8 @@ ${body}
 function write(rel, html) {
   const file = path.join(root, rel);
   fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(file, html, 'utf8');
+  const base = '../'.repeat(rel.split('/').length - 1);
+  fs.writeFileSync(file, lockMain(html, base), 'utf8');
   console.log('wrote', rel);
 }
 
@@ -87,6 +131,17 @@ ${fullExams.map(x => `  <a class="exam-item" href="full/exam-${x.round}.html">
 </div>
 ` : '';
 
+const mmss = t => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
+const gyunSection = lectures.length ? `<div class="subject"><h2>균쌤 강의</h2><span>${lectures.length}강</span><a class="more" href="gyun/index.html">전체 보기 →</a></div>
+<div class="days">
+${lectures.map(l => `  <a class="day-card gyun" href="gyun/lec${l.no}.html">
+    <span class="num">${l.no}강</span>
+    <h3>${esc(l.title)}</h3>
+    <p>${esc(l.topics)}</p>
+  </a>`).join('\n')}
+</div>
+` : '';
+
 write('index.html', page({
   title: '컴활2급',
   base: '',
@@ -94,8 +149,77 @@ write('index.html', page({
   <h1>컴퓨터활용능력 2급 필기</h1>
   <p>일차별 핵심정리 · 모의고사 · 음성 듣기</p>
 </section>
-${fullSection}${sections}`,
+${fullSection}${gyunSection}${sections}`,
 }));
+
+// 균쌤 강의: 목록(gyun/index.html)과 강의 노트(gyun/lecN.html: 영상·바로가기·요약·키워드·문제)
+if (lectures.length) {
+  const credit = l => `출처: <a href="https://www.youtube.com/watch?v=${l.video}" target="_blank" rel="noopener">${esc(l.channel)} 유튜브 강의</a>를 보고 직접 다시 정리한 개인 학습 노트입니다. 강의 자료(교재)를 옮긴 것이 아니며, 정확한 내용은 원본 강의로 확인하세요.`;
+  write('gyun/index.html', page({
+    title: '균쌤 강의 | 컴활2급',
+    base: '../',
+    crumbs: '<a href="../index.html">전체</a> › 균쌤 강의',
+    body: `<section class="hero">
+  <h1>균쌤 강의</h1>
+  <p>합격다드림_균쌤 유튜브 강의를 보며 정리한 노트 · 영상 바로 보기 · 강의 속 문제 풀기</p>
+</section>
+<div class="days">
+${lectures.map(l => `  <a class="day-card gyun" href="lec${l.no}.html">
+    <span class="num">${l.no}강</span>
+    <h3>${esc(l.title)}</h3>
+    <p>${esc(l.topics)} · 영상 ${esc(l.minutes)} · 문제 ${l.questions.length}개</p>
+  </a>`).join('\n')}
+</div>
+<p class="credit">출처: <a href="${lectures[0].channelUrl}" target="_blank" rel="noopener">${esc(lectures[0].channel)} 유튜브 채널</a> 강의를 보고 직접 다시 정리한 개인 학습 노트입니다. 강의 자료(교재)를 옮긴 것이 아니며, 정확한 내용은 원본 강의로 확인하세요.</p>`,
+  }));
+  lectures.forEach(l => {
+    const watch = t => `<a class="ts" href="https://youtu.be/${l.video}?t=${t}" data-t="${t}" target="_blank" rel="noopener">▶ ${mmss(t)}</a>`;
+    const quiz = JSON.stringify(l.questions.map(q => ({
+      q: esc(q.q), o: q.o.map(esc), a: q.a,
+      e: esc(q.e) + ` <a class="ts" href="https://youtu.be/${l.video}?t=${q.t}" data-t="${q.t}" target="_blank" rel="noopener">▶ 영상 풀이 ${mmss(q.t)}</a>`,
+    }))).replace(/</g, '\\u003c');
+    write(`gyun/lec${l.no}.html`, page({
+      title: `균쌤 ${l.no}강 | 컴활2급`,
+      base: '../',
+      crumbs: `<a href="../index.html">전체</a> › <a href="index.html">균쌤 강의</a> › ${l.no}강`,
+      body: `<section class="hero">
+  <h1>${esc(l.title)}</h1>
+  <p>${esc(l.topics)}</p>
+</section>
+<p class="credit">${credit(l)}</p>
+<div class="video-wrap" id="video"><iframe id="yt" src="https://www.youtube-nocookie.com/embed/${l.video}?rel=0" title="${esc(l.videoTitle)}" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+<div class="chapters"><h2>시간대별 바로가기</h2><ul>
+${l.chapters.map(c => `  <li>${watch(c.t)} <span>${esc(c.label)}</span></li>`).join('\n')}
+</ul></div>
+<article class="doc gyun-note">
+<h2>핵심 요약</h2>
+${l.summary.map(sec => `<section><h3>${esc(sec.h)} ${watch(sec.t)}</h3><ul>
+${sec.items.map(it => `  <li>${it}</li>`).join('\n')}
+</ul></section>`).join('\n')}
+<h2>한눈에 보는 키워드</h2>
+<table><tbody>
+${l.keywords.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('\n')}
+</tbody></table>
+</article>
+<section class="hero" id="quiz-top"><h1 style="font-size:24px">강의 속 문제 ${l.questions.length}개</h1><p>영상에 나온 기출문제입니다. 답을 고른 뒤 [채점하기]를 누르면 해설과 영상 풀이 위치가 나옵니다.</p></section>
+<div class="quiz-bar"><span id="progress"></span><a href="#video">영상 보기</a></div>
+<ol class="quiz-list" id="quiz"></ol>
+<div class="result" id="result" hidden></div>
+<div class="quiz-actions">
+  <button class="btn" id="submit" type="button">채점하기</button>
+  <button class="btn ghost" id="retry" type="button" hidden>다시 풀기</button>
+  <label hidden><input type="checkbox" id="wrong-only"> 틀린 문제만 보기</label>
+</div>
+<div class="pager">
+  <a href="index.html">← 균쌤 강의 목록</a>
+  <a href="../index.html">전체 메뉴 →</a>
+</div>
+<script id="quiz-data" type="application/json">${quiz}</script>
+<script src="../assets/quiz.js"></script>
+<script src="../assets/gyun.js"></script>`,
+    }));
+  });
+}
 
 // 핵심정리 페이지: build/summaries/dayN.html 원본에서 출처 문단과 본문을 꺼내 사이트 틀에 넣는다.
 // 같은 일차의 PDF(ITQ 폴더)가 있으면 dayN/summary.pdf로 복사해 내려받기 링크를 단다.

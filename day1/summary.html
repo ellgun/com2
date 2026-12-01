@@ -6,6 +6,7 @@
 <title>1일차 핵심정리 | 컴활2급</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="../assets/style.css">
+<meta name="robots" content="noindex, nofollow">
 </head>
 <body>
 <header class="site-head"><div class="wrap">
@@ -13,186 +14,15 @@
   <span class="crumbs"><a href="../index.html">전체</a> › <a href="index.html">1일차</a> › 핵심정리</span>
 </div></header>
 <main class="wrap">
-<section class="hero">
-  <h1>1일차 핵심정리</h1>
-  <p>운영체제 · Windows — 운영체제 개념·운영 방식, Windows 특징과 단축키, 휴지통·바로 가기 아이콘</p>
-</section>
-<div class="doc-tools">
-  <span>출처: 1일차 강의를 Lilys AI(Readray)로 분석해 요약·재구성했습니다. 실제 Windows 기본 설정과 다를 수 있는 부분은 실습으로 한 번 확인하세요.</span>
-  <a class="btn" href="summary.pdf" download>PDF 내려받기</a>
-</div>
-<article class="doc">
-<h2><b>Part 1.</b> 운영체제 (OS)</h2>
-
-<h3><b>1-1.</b> 개념</h3>
-<ul>
-<li>사용자와 컴퓨터 사이에서 시스템을 효율적으로 운영하는 <b>인터페이스</b> 역할</li>
-<li>응용 프로그램을 편리하게 쓰게 하고 하드웨어 성능을 최적화</li>
-<li>컴퓨터·스마트폰·노트북 등에 반드시 설치되는 대표적인 <b>시스템 소프트웨어</b></li>
-<li>종류: Windows 10/11, MS-DOS, UNIX, Linux, macOS, Chrome OS, OS/2</li>
-<li>실행 위치: 꺼져 있을 때는 하드디스크/SSD에 저장, <b>작동 중에는 메모리(주기억장치)</b>에서 실행 (기출 함정)</li>
-</ul>
-
-<h3><b>1-2.</b> 성능 평가 항목</h3>
-<table>
-<tr><th>항목</th><th>뜻</th><th>좋은 방향</th></tr>
-<tr><td>신뢰도</td><td>주어진 문제를 정확하게 처리하는 정도</td><td>높을수록</td></tr>
-<tr><td>사용 가능도</td><td>필요할 때 즉시 사용할 수 있는 정도</td><td>높을수록</td></tr>
-<tr><td>처리 능력</td><td>일정 시간 동안 처리하는 일의 양</td><td>높을수록</td></tr>
-<tr><td><b>응답 시간</b></td><td>명령 후 결과가 나올 때까지 걸리는 시간</td><td><b>낮을수록</b></td></tr>
-</table>
-
-<h3><b>1-3.</b> 구성 프로그램</h3>
-<ul>
-<li><b>제어 프로그램</b>: 감시, 작업 관리, 데이터 관리</li>
-<li><b>처리 프로그램</b>: 언어 번역, 서비스, 문제 처리</li>
-<li><span class="trap">함정</span>: 언어 번역은 <b>처리</b> 프로그램 (제어 프로그램 목록에 넣으면 ✗)</li>
-</ul>
-
-<h3><b>1-4.</b> 운영 방식</h3>
-<table>
-<tr><th>방식</th><th>설명</th><th>예시</th></tr>
-<tr><td><b>일괄 처리</b></td><td>데이터를 모아 한꺼번에 처리</td><td>급여 지급, 전기요금 청구</td></tr>
-<tr><td><b>실시간 처리</b></td><td>입력과 동시에 즉시 처리</td><td>ATM, 기차표 예약</td></tr>
-<tr><td>시분할 처리</td><td>CPU 시간을 잘게 나눠 여러 작업을 번갈아 처리</td><td>다수 사용자 동시 이용</td></tr>
-<tr><td>다중 처리</td><td>CPU가 <b>2개 이상</b></td><td>작업 분담, 속도·안정성 향상</td></tr>
-<tr><td>다중 프로그래밍</td><td>CPU <b>1개</b>로 여러 프로그램을 동시 처리</td><td>CPU 유휴 시간 최소화</td></tr>
-<tr><td>듀얼 시스템</td><td>두 CPU가 <b>같은 작업을 동시에</b> 수행</td><td>두 컴퓨터가 함께 시작</td></tr>
-<tr><td>듀플렉스 시스템</td><td>한 CPU가 작업, 다른 CPU는 <b>대기</b> (고장 시 교체 투입)</td><td>고장 대비</td></tr>
-<tr><td>분산 처리</td><td>여러 컴퓨터가 연결되어 작업을 나눠 처리</td><td>네트워크 기반</td></tr>
-<tr><td>클러스터링</td><td>두 대 이상의 컴퓨터를 하나처럼 묶어 사용</td><td>서버 묶음</td></tr>
-<tr><td>임베디드 시스템</td><td>하드웨어와 소프트웨어가 결합된 전용 제어 시스템</td><td>냉장고, TV, 자동차</td></tr>
-</table>
-<ul><li>발달 순서: <b>일괄 처리가 처음, 분산 처리가 마지막</b></li></ul>
-
-<div class="point">
-<h3><b>1-5. Part 1</b> 시험 포인트</h3>
-<ul>
-<li>운영체제는 작동 중 메모리에서 실행</li>
-<li>신뢰도·사용 가능도·처리 능력은 높게, 응답 시간은 낮게</li>
-<li>제어 프로그램 = 감시·작업 관리·데이터 관리, 나머지는 처리 프로그램</li>
-<li>듀얼 = 동시 수행, 듀플렉스 = 한쪽 대기</li>
-</ul>
-</div>
-
-<h2><b>Part 2.</b> Windows</h2>
-
-<h3><b>2-1.</b> 주요 특징</h3>
-<ul>
-<li><b>GUI</b>: 아이콘·메뉴를 마우스로 조작 (예전 CLI는 명령어 직접 입력)</li>
-<li><b>선점형 멀티태스킹</b>: 운영체제가 각 프로그램의 CPU 사용 시간을 자동 배분</li>
-<li><b>PnP(플러그 앤 플레이)</b>: 장치를 연결하면 자동 인식, 별도 설치 불필요</li>
-<li><b>핫 플러그</b>: 컴퓨터를 끄지 않고 장치를 연결·교체 — PnP와 혼동하게 출제되니 구분 필수</li>
-<li>64비트 지원, <b>NTFS</b> 파일 시스템(보안·압축·권한 설정)</li>
-<li><b>OLE</b>: 프로그램 간 데이터 연결·삽입 (엑셀 표를 워드에 넣고 원본 수정 시 자동 반영)</li>
-</ul>
-
-<h3><b>2-2.</b> Aero 기능과 점프 목록</h3>
-<table>
-<tr><th>기능</th><th>설명</th></tr>
-<tr><td>Aero Peek</td><td>열린 창을 투명하게 해 바탕 화면 미리 보기 (Win+D와 같은 효과)</td></tr>
-<tr><td>Aero Snap</td><td>창을 화면 가장자리에 맞춰 정렬</td></tr>
-<tr><td>Aero Shake</td><td>제목 표시줄을 흔들면 그 창만 남기고 나머지 최소화 (다시 흔들면 복원)</td></tr>
-<tr><td>점프 목록</td><td>작업 표시줄 아이콘을 우클릭하면 최근 사용 항목 표시 (고정·제거 가능)</td></tr>
-<tr><td>라이브러리</td><td>여러 폴더에 흩어진 파일을 종류별로 모아 보기 (실제 위치는 다름)</td></tr>
-</table>
-
-<h3><b>2-3.</b> 주요 단축키</h3>
-<table>
-<tr><th>단축키</th><th>기능</th><th>단축키</th><th>기능</th></tr>
-<tr><td>F2</td><td>이름 바꾸기</td><td>F3</td><td>검색</td></tr>
-<tr><td>F4</td><td>주소 표시줄 표시</td><td>F5</td><td>새로 고침</td></tr>
-<tr><td>Ctrl+D</td><td>휴지통으로 삭제 (Delete와 같음)</td><td><b>Shift+Delete</b></td><td>휴지통을 거치지 않고 <b>완전 삭제</b></td></tr>
-<tr><td>Ctrl+F4 / Ctrl+W</td><td>현재 창(문서) 닫기</td><td>Ctrl+Shift+N</td><td>새 폴더</td></tr>
-<tr><td>Ctrl+A</td><td>모두 선택</td><td>Alt+F4</td><td>현재 창 닫기</td></tr>
-<tr><td>Print Screen</td><td>화면 전체를 클립보드로 (최근 1개만)</td><td>Alt+Print Screen</td><td>활성 창만 클립보드로</td></tr>
-<tr><td>Win+Print Screen</td><td>화면을 파일로 저장</td><td>Win+Shift+S</td><td>드래그한 영역 캡처</td></tr>
-<tr><td>Ctrl+Alt+Del</td><td>잠금·작업 관리자 등 선택 화면</td><td>Ctrl+Shift+Esc</td><td>작업 관리자 바로 열기</td></tr>
-<tr><td>Ctrl+Esc</td><td>시작 메뉴 (Win 키와 같음)</td><td>Shift+F10</td><td>바로 가기 메뉴 (우클릭)</td></tr>
-<tr><td><b>Alt+Enter</b></td><td>선택 항목의 <b>속성</b> 창</td><td>Alt+Spacebar</td><td>창 조절 메뉴</td></tr>
-<tr><td>Alt+Tab</td><td>창 전환 (키를 떼면 사라짐)</td><td>Ctrl+Alt+Tab</td><td>창 목록 (키를 떼도 유지)</td></tr>
-<tr><td>Alt+Esc</td><td>열린 창을 차례로 전환</td><td>Alt+P / Alt+Shift+P</td><td>탐색기 미리 보기 / 세부 정보 창</td></tr>
-</table>
-
-<table>
-<tr><th>Win 키</th><th>기능</th><th>Win 키</th><th>기능</th></tr>
-<tr><td>Win+A</td><td>알림 센터</td><td>Win+B</td><td>알림 영역으로 이동</td></tr>
-<tr><td>Win+D</td><td>바탕 화면 표시</td><td>Win+E</td><td>파일 탐색기</td></tr>
-<tr><td><b>Win+F</b></td><td><b>피드백 허브</b> (기출 빈출)</td><td>Win+I</td><td>설정</td></tr>
-<tr><td>Win+L</td><td>컴퓨터 잠금</td><td>Win+M</td><td>모든 창 최소화</td></tr>
-<tr><td>Win+R</td><td>실행 창</td><td>Win+S</td><td>검색</td></tr>
-<tr><td>Win+T</td><td>작업 표시줄 항목 사이 이동</td><td>Win+U</td><td>접근성 설정</td></tr>
-<tr><td>Win+Tab</td><td>작업 보기</td><td>Win + / Win −, Win+Esc</td><td>돋보기 확대·축소, 종료</td></tr>
-</table>
-
-<h3><b>2-4.</b> 작업 표시줄 · 검색 · 폴더 · 압축</h3>
-<ul>
-<li>작업 표시줄: 크기 조절(화면 절반까지), 잠금, 자동 숨기기 — 작업 표시줄 우클릭 → 작업 표시줄 설정. 실제 없는 기능을 오답으로 냄</li>
-<li>검색(Win+S): 프로그램 실행, 웹 주소 이동 가능 / <b>파일 압축·복원은 불가</b></li>
-<li>같은 폴더 안에 같은 이름의 파일·폴더 불가, 파일 이름은 <b>최대 255자</b>, 쓸 수 없는 문자가 있음</li>
-<li>폴더 속성 탭: <b>일반, 공유, 보안, 사용자 지정</b> — 속성 창에서는 폴더 삭제 불가</li>
-<li>압축: 저장 공간 절약, 전송 시간 단축, Windows가 ZIP 압축 기본 제공. 다시 압축해도 계속 줄지는 않음</li>
-</ul>
-
-<div class="point">
-<h3><b>2-5. Part 2</b> 시험 포인트</h3>
-<ul>
-<li>PnP = 자동 인식·설치 불필요, 핫 플러그 = 전원을 끄지 않고 교체</li>
-<li>Alt+Enter 속성, Shift+F10 바로 가기 메뉴, Ctrl+Esc 시작 메뉴, Win+F 피드백 허브</li>
-<li>Print Screen 전체, Alt+Print Screen 활성 창, Shift+Delete 완전 삭제</li>
-</ul>
-</div>
-
-<h2><b>Part 3.</b> 휴지통과 바로 가기 아이콘</h2>
-
-<h3><b>3-1.</b> 휴지통</h3>
-<ul>
-<li>삭제한 파일을 임시 보관, 복원 가능. <b>드라이브마다 하나씩</b></li>
-<li>용량 초과 시: 새 파일은 정상적으로 들어가고, <b>가장 먼저 들어간 파일부터 자동 삭제</b> (<span class="trap">“새 파일은 보관되지 않는다” ✗</span>)</li>
-<li>비어 있을 때와 파일이 있을 때 아이콘 모양이 다름</li>
-<li>휴지통 안의 파일은 <b>이름 변경·실행 불가</b> (복원 후 실행)</li>
-<li>기본 크기는 드라이브 용량의 10% 미만, 사용자가 조정 가능. 속성: 휴지통 선택 후 Alt+Enter</li>
-</ul>
-<table>
-<tr><th>휴지통을 거치지 않고 바로 삭제되는 경우 (복원 불가)</th></tr>
-<tr><td>Shift+Delete · Shift를 누른 채 휴지통으로 드래그 · <b>USB·외장 하드·네트워크 드라이브</b>에서 삭제 · 휴지통 크기 0% · 휴지통 비우기</td></tr>
-</table>
-
-<h3><b>3-2.</b> 바로 가기 아이콘</h3>
-<ul>
-<li>아이콘 왼쪽 아래에 꺾인 화살표, 다른 이름 단축 아이콘, 확장자 <b>.lnk</b></li>
-<li>원본 파일의 <b>경로를 기억</b>하는 아이콘 — 바로 가기를 지워도 원본은 그대로, <b>원본을 지우면 실행 불가</b></li>
-<li>한 원본에 <b>여러 개, 개수 제한 없이</b> 만들 수 있음 (<span class="trap">“하나만 가능” ✗</span>)</li>
-<li>대상: 프로그램, 파일, 폴더, 디스크 드라이브, 프린터 등, 원본과 다른 위치에도 생성 가능</li>
-</ul>
-
-<div class="point">
-<h3><b>3-3. Part 3</b> 시험 포인트</h3>
-<ul>
-<li>휴지통: 드라이브마다 하나, 초과 시 오래된 파일부터 삭제, 이름 변경·실행 불가</li>
-<li>바로 삭제: Shift+Delete, USB·외장·네트워크, 크기 0%</li>
-<li>바로 가기: .lnk, 여러 개 가능, 원본 삭제 시 실행 불가</li>
-</ul>
-</div>
-
-<h2>전체 요약표</h2>
-<table>
-<tr><th>주제</th><th>핵심 내용</th><th>함정</th></tr>
-<tr><td>운영체제 실행</td><td>작동 중 메모리에서 실행</td><td>하드디스크에서 실행 ✗</td></tr>
-<tr><td>성능 평가</td><td>신뢰도·사용 가능도·처리 능력 ↑, 응답 시간 ↓</td><td>응답 시간 높을수록 ✗</td></tr>
-<tr><td>구성</td><td>제어 = 감시·작업·데이터 관리</td><td>언어 번역은 처리 프로그램</td></tr>
-<tr><td>운영 방식</td><td>일괄 처음, 분산 마지막</td><td>듀얼 ↔ 듀플렉스</td></tr>
-<tr><td>Windows 특징</td><td>GUI, 선점형, PnP, 핫 플러그, OLE</td><td>PnP ↔ 핫 플러그</td></tr>
-<tr><td>단축키</td><td>Alt+Enter 속성, Win+F 피드백 허브</td><td>Ctrl+Alt+Del ↔ Ctrl+Shift+Esc</td></tr>
-<tr><td>휴지통</td><td>드라이브마다 하나, 오래된 것부터 삭제</td><td>USB 삭제는 복원 불가</td></tr>
-<tr><td>바로 가기</td><td>.lnk, 여러 개 가능</td><td>하나만 가능 ✗</td></tr>
-</table>
-</article>
-<div class="pager">
-  <a href="index.html">← 1일차 메뉴</a>
-  <a href="quiz.html">모의고사 풀기 →</a>
-</div>
+<form class="lock-gate" id="lock-gate" hidden>
+  <h1>🔒 암호를 입력하세요</h1>
+  <p>이 사이트는 암호를 아는 사람만 볼 수 있습니다. 한 번 입력하면 이 기기에서는 다시 묻지 않습니다.</p>
+  <div class="row"><input type="password" id="lock-pw" inputmode="numeric" autocomplete="current-password" aria-label="암호" required><button class="btn" type="submit">열기</button></div>
+  <p class="lock-msg" id="lock-msg" role="alert"></p>
+</form>
+<script id="locked" type="application/json">{"salt":"tPaX621vI0ySIyRy77GNQg==","iter":600000,"iv":"x/HFziaU5JRzYXyP","ct":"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"}</script>
+<script src="../assets/lock.js"></script>
 </main>
-<footer class="site-foot"><div class="wrap">컴퓨터활용능력 2급 필기 10일 합격 챌린지 강의를 바탕으로 정리한 개인 학습 자료입니다. 시험 범위와 세부 내용은 교재와 기출문제로 함께 확인하세요.</div></footer>
+<footer class="site-foot"><div class="wrap">컴퓨터활용능력 2급 필기 10일 합격 챌린지 강의를 바탕으로 정리한 개인 학습 자료입니다. 시험 범위와 세부 내용은 교재와 기출문제로 함께 확인하세요. <button class="linkish" id="lock-now" type="button">이 기기에서 잠그기</button></div></footer>
 </body>
 </html>
