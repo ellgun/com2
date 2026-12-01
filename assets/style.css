@@ -337,3 +337,5 @@ a.ts:hover { text-decoration: underline; }
 .gyun-note h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .gyun-note li { margin: 4px 0; }
 .gyun-note table th { white-space: nowrap; }
+.exam-item.gyun-entry { border-left: 4px solid var(--gyun); }
+.days + .credit { margin-top: 18px; }
