@@ -136,7 +136,7 @@ const mmss = t => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
 const gyunSection = lectures.length ? `<div class="subject"><h2>균쌤 강의</h2><span>${lectures.length}강</span></div>
 <div class="exam-list">
   <a class="exam-item gyun-entry" href="gyun/index.html">
-    <div><strong>균쌤 강의 보러 가기</strong><span>1과목 ${lectures.map(l => l.no + '강').join(' · ')} · 강의 영상 · 핵심 요약 · 강의 속 문제</span></div>
+    <div><strong>균쌤 강의 보러 가기</strong><span>1과목 ${lectures.length > 2 ? `${lectures[0].no}~${lectures[lectures.length - 1].no}강` : lectures.map(l => l.no + '강').join(' · ')} · 강의 영상 · 핵심 요약 · 강의 속 문제</span></div>
     <span class="btn">들어가기</span>
   </a>
 </div>
@@ -177,7 +177,8 @@ ${lectures.map(l => `  <a class="day-card gyun" href="lec${l.no}.html">
     const short = x => esc(x.title.replace(/^.*· /, ''));
     const watch = t => `<a class="ts" href="https://youtu.be/${l.video}?t=${t}" data-t="${t}" target="_blank" rel="noopener">▶ ${mmss(t)}</a>`;
     const quiz = JSON.stringify(l.questions.map(q => ({
-      q: esc(q.q), o: q.o.map(esc), a: q.a,
+      // box: 문제에 딸린 설명 박스(빈칸·지문). quiz.js가 문제를 <p> 안에 넣으므로 블록 span으로 감싼다.
+      q: esc(q.q) + (q.box ? `<span class="q-box">${esc(q.box)}</span>` : ''), o: q.o.map(esc), a: q.a,
       e: esc(q.e) + ` <a class="ts" href="https://youtu.be/${l.video}?t=${q.t}" data-t="${q.t}" target="_blank" rel="noopener">▶ 영상 풀이 ${mmss(q.t)}</a>`,
     }))).replace(/</g, '\\u003c');
     write(`gyun/lec${l.no}.html`, page({

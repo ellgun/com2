@@ -339,3 +339,5 @@ a.ts:hover { text-decoration: underline; }
 .gyun-note table th { white-space: nowrap; }
 .exam-item.gyun-entry { border-left: 4px solid var(--gyun); }
 .days + .credit { margin-top: 18px; }
+.q-text .q-box { display: block; margin: 8px 0 2px; padding: 10px 14px; border: 1px solid var(--text); border-radius: 4px; font-size: 15px; line-height: 1.65; font-weight: 400; }
+.q-text .q-box { white-space: pre-wrap; }
