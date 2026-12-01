@@ -223,7 +223,8 @@ ${l.keywords.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).jo
 
 // 핵심정리 페이지: build/summaries/dayN.html 원본에서 출처 문단과 본문을 꺼내 사이트 틀에 넣는다.
 // 같은 일차의 PDF(ITQ 폴더)가 있으면 dayN/summary.pdf로 복사해 내려받기 링크를 단다.
-const pdfDir = path.resolve(root, '..');
+// 원본 PDF·음성 폴더(ITQ). 저장소를 ITQ 밖에서 빌드할 때는 COM2_SRC 환경 변수로 위치를 알려 준다.
+const pdfDir = process.env.COM2_SRC ? path.resolve(process.env.COM2_SRC) : path.resolve(root, '..');
 days.forEach(d => {
   const src = fs.readFileSync(path.join(root, 'build', 'summaries', `day${d.day}.html`), 'utf8');
   const note = (src.match(/<p class="src">([\s\S]*?)<\/p>/) || [, ''])[1];
