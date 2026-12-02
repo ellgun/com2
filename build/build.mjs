@@ -133,13 +133,17 @@ ${fullExams.map(x => `  <a class="exam-item" href="full/exam-${x.round}.html">
 
 // 강의 번호 표시: label(예: '총정리')이 있으면 그것을, 없으면 'N강'
 const lecName = l => l.label || `${l.no}강`;
-const lecCount = lectures.filter(l => !l.label).length;
-const mmss = t => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
+const lecCount = lectures.filter(l => !l.label && l.subject === 'pc').length;
+const pcExtra = lectures.some(l => l.label && l.subject === 'pc');
+const xlLecs = lectures.filter(l => l.subject === 'xl');
+const mmss = t => t >= 3600
+  ? `${Math.floor(t / 3600)}:${String(Math.floor(t % 3600 / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`
+  : `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
 // 메인 화면에는 '균쌤 강의' 입구 하나만 두고, 강의 목록은 gyun/index.html에서 고른다.
-const gyunSection = lectures.length ? `<div class="subject"><h2>균쌤 강의</h2><span>${lecCount}강${lectures.length > lecCount ? ' + 총정리' : ''}</span></div>
+const gyunSection = lectures.length ? `<div class="subject"><h2>균쌤 강의</h2><span>${lecCount}강${pcExtra ? ' + 총정리' : ''}${xlLecs.length ? ` + 2과목 ${xlLecs.length}강` : ''}</span></div>
 <div class="exam-list">
   <a class="exam-item gyun-entry" href="gyun/index.html">
-    <div><strong>균쌤 강의 보러 가기</strong><span>1과목 ${lecCount > 2 ? `1~${lecCount}강` : lectures.map(lecName).join(' · ')}${lectures.length > lecCount ? ' + 전체 요약' : ''} · 강의 영상 · 핵심 요약 · 강의 속 문제</span></div>
+    <div><strong>균쌤 강의 보러 가기</strong><span>1과목 ${lecCount > 2 ? `1~${lecCount}강` : lectures.map(lecName).join(' · ')}${pcExtra ? ' + 전체 요약' : ''}${xlLecs.length ? ` · 2과목 ${xlLecs.length > 2 ? `1~${xlLecs.length}강` : xlLecs.map(lecName).join(' · ')}` : ''} · 강의 영상 · 핵심 요약 · 강의 속 문제</span></div>
     <span class="btn">들어가기</span>
   </a>
 </div>
@@ -166,17 +170,23 @@ if (lectures.length) {
   <h1>균쌤 강의</h1>
   <p>합격다드림_균쌤 유튜브 강의를 보며 정리한 노트 · 영상 바로 보기 · 강의 속 문제 풀기</p>
 </section>
+${Object.entries(SUBJECTS).map(([key, sub]) => {
+  const list = lectures.filter(l => l.subject === key);
+  return list.length ? `<div class="subject"><h2>${sub.name}</h2><span>${list.length}편</span></div>
 <div class="days">
-${lectures.map(l => `  <a class="day-card gyun" href="lec${l.no}.html">
+${list.map(l => `  <a class="day-card gyun" href="lec${l.no}.html">
     <span class="num">${lecName(l)}</span>
     <h3>${esc(l.title)}</h3>
     <p>${esc(l.topics)} · 영상 ${esc(l.minutes)}${l.questions.length ? ` · 문제 ${l.questions.length}개` : ''}</p>
   </a>`).join('\n')}
-</div>
+</div>` : '';
+}).join('\n')}
 <p class="credit">출처: <a href="${lectures[0].channelUrl}" target="_blank" rel="noopener">${esc(lectures[0].channel)} 유튜브 채널</a> 강의를 보고 직접 다시 정리한 개인 학습 노트입니다. 강의 자료(교재)를 옮긴 것이 아니며, 정확한 내용은 원본 강의로 확인하세요.</p>`,
   }));
   lectures.forEach((l, li) => {
-    const prev = lectures[li - 1], next = lectures[li + 1];
+    // 이전·다음은 같은 과목 안에서만 잇는다.
+    const same = x => x && x.subject === l.subject ? x : null;
+    const prev = same(lectures[li - 1]), next = same(lectures[li + 1]);
     const short = x => esc(x.title.replace(/^.*· /, ''));
     const watch = t => `<a class="ts" href="https://youtu.be/${l.video}?t=${t}" data-t="${t}" target="_blank" rel="noopener">▶ ${mmss(t)}</a>`;
     const quiz = JSON.stringify(l.questions.map(q => ({
@@ -193,7 +203,7 @@ ${lectures.map(l => `  <a class="day-card gyun" href="lec${l.no}.html">
   <p>${esc(l.topics)}</p>
 </section>
 <p class="credit">${credit(l)}</p>
-<div class="video-wrap" id="video"><iframe id="yt" src="https://www.youtube-nocookie.com/embed/${l.video}?rel=0" title="${esc(l.videoTitle)}" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+<div class="video-wrap" id="video"><iframe id="yt" src="https://www.youtube-nocookie.com/embed/${l.video}?rel=0${l.start ? `&start=${l.start}` : ''}" title="${esc(l.videoTitle)}" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
 <div class="chapters"><h2>시간대별 바로가기</h2><ul>
 ${l.chapters.map(c => `  <li>${watch(c.t)} <span>${esc(c.label)}</span></li>`).join('\n')}
 </ul></div>
