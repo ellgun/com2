@@ -71,6 +71,8 @@ const lectures = fs.existsSync(gyunDir)
   : [];
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+// 가운뎃점(·) 뒤에서 줄이 바뀔 수 있게 한다 (띄어쓰기 없는 긴 함수 목록이 칸 밖으로 나가지 않도록).
+const wbr = s => s.replace(/·(?=\S)/g, '·<wbr>');
 
 function page({ title, base, crumbs, body }) {
   return `<!doctype html>
@@ -177,7 +179,7 @@ ${Object.entries(SUBJECTS).map(([key, sub]) => {
 ${list.map(l => `  <a class="day-card gyun" href="lec${l.no}.html">
     <span class="num">${lecName(l)}</span>
     <h3>${esc(l.title)}</h3>
-    <p>${esc(l.topics)} · 영상 ${esc(l.minutes)}${l.questions.length ? ` · 문제 ${l.questions.length}개` : ''}</p>
+    <p>${wbr(esc(l.topics))} · 영상 ${esc(l.minutes)}${l.questions.length ? ` · 문제 ${l.questions.length}개` : ''}</p>
   </a>`).join('\n')}
 </div>` : '';
 }).join('\n')}
@@ -200,7 +202,7 @@ ${list.map(l => `  <a class="day-card gyun" href="lec${l.no}.html">
       crumbs: `<a href="../index.html">전체</a> › <a href="index.html">균쌤 강의</a> › ${lecName(l)}`,
       body: `<section class="hero">
   <h1>${esc(l.title)}</h1>
-  <p>${esc(l.topics)}</p>
+  <p>${wbr(esc(l.topics))}</p>
 </section>
 <p class="credit">${credit(l)}</p>
 <div class="video-wrap" id="video"><iframe id="yt" src="https://www.youtube-nocookie.com/embed/${l.video}?rel=0${l.start ? `&start=${l.start}` : ''}" title="${esc(l.videoTitle)}" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
@@ -210,7 +212,7 @@ ${l.chapters.map(c => `  <li>${watch(c.t)} <span>${esc(c.label)}</span></li>`).j
 <article class="doc gyun-note">
 <h2>핵심 요약</h2>
 ${l.summary.map(sec => `<section><h3>${esc(sec.h)} ${watch(sec.t)}</h3><ul>
-${sec.items.map(it => `  <li>${it}</li>`).join('\n')}
+${sec.items.map(it => `  <li>${wbr(it)}</li>`).join('\n')}
 </ul></section>`).join('\n')}
 <h2>한눈에 보는 키워드</h2>
 <table><tbody>

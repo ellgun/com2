@@ -12,11 +12,11 @@
   "minutes": "약 14분",
   "chapters": [
     { "t": 24936, "label": "RAND · PI · POWER · MOD · SQRT · INT · ABS" },
-    { "t": 25159, "label": "문제 4 (수학식)" },
+    { "t": 25159, "label": "문제 1 (수학식)" },
     { "t": 25220, "label": "ROUND · ROUNDUP · ROUNDDOWN · TRUNC" },
-    { "t": 25445, "label": "문제 5" },
-    { "t": 25531, "label": "문제 6" },
-    { "t": 25640, "label": "문제 7" }
+    { "t": 25445, "label": "문제 2" },
+    { "t": 25531, "label": "문제 3" },
+    { "t": 25640, "label": "문제 4" }
   ],
   "summary": [
     {

@@ -15,14 +15,14 @@
     { "t": 21560, "label": "기본 함수" },
     { "t": 21689, "label": "문제 1" },
     { "t": 21770, "label": "COUNT · COUNTA · COUNTBLANK" },
-    { "t": 21846, "label": "문제 2 (COUNTBLANK+COUNT)" },
+    { "t": 21846, "label": "예제 (COUNTBLANK+COUNT · 보기가 화면에 없어 문제에서 뺌)" },
     { "t": 21900, "label": "TRUE와 FALSE" },
-    { "t": 21956, "label": "문제 3" },
+    { "t": 21956, "label": "문제 2" },
     { "t": 22080, "label": "수식 오류 값" },
-    { "t": 22293, "label": "문제 4" },
-    { "t": 22345, "label": "문제 5" },
-    { "t": 22401, "label": "문제 6" },
-    { "t": 22454, "label": "문제 7" }
+    { "t": 22293, "label": "문제 3" },
+    { "t": 22345, "label": "문제 4" },
+    { "t": 22401, "label": "문제 5" },
+    { "t": 22454, "label": "문제 6" }
   ],
   "summary": [
     {

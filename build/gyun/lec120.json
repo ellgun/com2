@@ -12,12 +12,12 @@
   "minutes": "약 15분",
   "chapters": [
     { "t": 23247, "label": "TODAY · NOW · DATE · TIME · YEAR 등" },
-    { "t": 23436, "label": "문제 4 (현재 연도)" },
+    { "t": 23436, "label": "문제 1 (현재 연도)" },
     { "t": 23540, "label": "DAYS · EDATE · EOMONTH" },
     { "t": 23640, "label": "WEEKDAY" },
     { "t": 23760, "label": "WORKDAY · NETWORKDAYS" },
-    { "t": 23877, "label": "문제 5" },
-    { "t": 24047, "label": "문제 6" }
+    { "t": 23877, "label": "문제 2" },
+    { "t": 24047, "label": "문제 3" }
   ],
   "summary": [
     {

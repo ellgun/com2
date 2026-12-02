@@ -12,13 +12,13 @@
   "minutes": "약 19분",
   "chapters": [
     { "t": 26646, "label": "LEFT · RIGHT · MID" },
-    { "t": 26789, "label": "문제 4" },
+    { "t": 26789, "label": "문제 1" },
     { "t": 26960, "label": "LOWER · UPPER · PROPER · TRIM · LEN · REPT · &" },
-    { "t": 27128, "label": "문제 5" },
+    { "t": 27128, "label": "문제 2" },
     { "t": 27280, "label": "문자열 함수의 결과는 텍스트" },
-    { "t": 27371, "label": "문제 6" },
+    { "t": 27371, "label": "문제 3" },
     { "t": 27470, "label": "SEARCH · FIND" },
-    { "t": 27593, "label": "문제 7" }
+    { "t": 27593, "label": "문제 4" }
   ],
   "summary": [
     {
